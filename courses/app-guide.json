@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "id": "app-guide",
+  "title": {
+    "en": "App guide",
+    "es": "Guía de la aplicación"
+  },
+  "description": {
+    "en": "A short tour of what cards can do. Safe to delete once you have your own courses.",
+    "es": "Un breve recorrido por lo que pueden hacer las tarjetas. Puedes borrarlo cuando tengas tus propios cursos."
+  },
+  "chapterLabel": {
+    "en": "Sections",
+    "es": "Secciones"
+  },
+  "sectionLabel": {
+    "en": "Parts",
+    "es": "Partes"
+  },
+  "highlights": {
+    "a": {
+      "label": {
+        "en": "colour A",
+        "es": "color A"
+      },
+      "color": "#2563eb"
+    },
+    "b": {
+      "label": {
+        "en": "colour B",
+        "es": "color B"
+      },
+      "color": "#dc2626"
+    },
+    "c": {
+      "label": {
+        "en": "colour C",
+        "es": "color C"
+      },
+      "color": "#16a34a"
+    }
+  },
+  "chapters": [
+    {
+      "id": "basics",
+      "title": {
+        "en": "Moving around",
+        "es": "Moverse por la app"
+      },
+      "cards": [
+        {
+          "id": "welcome",
+          "type": "theory",
+          "front": {
+            "en": [
+              "### Welcome",
+              "Cards come in three kinds, and you choose which to study each time:",
+              "- **Theory**, like this one: rules and explanations.",
+              "- **Examples**: the content itself, with the answer in view.",
+              "- **Questions**: you type an answer, then compare and get a score.",
+              "",
+              "Swipe the card, or use the arrows below, to move on. The swipe direction is in Settings."
+            ],
+            "es": [
+              "### Bienvenida",
+              "Hay tres tipos de tarjeta, y cada vez eliges cuál estudiar:",
+              "- **Teoría**, como esta: reglas y explicaciones.",
+              "- **Ejemplos**: el contenido en sí, con la respuesta a la vista.",
+              "- **Preguntas**: escribes una respuesta, la comparas y obtienes una puntuación.",
+              "",
+              "Desliza la tarjeta, o usa las flechas de abajo, para avanzar. La dirección se cambia en Ajustes."
+            ]
+          }
+        },
+        {
+          "id": "example-card",
+          "type": "example",
+          "front": {
+            "en": "### An example card",
+            "es": "### Una tarjeta de ejemplo"
+          },
+          "back": {
+            "en": "Examples show the content with its answer in view, for studying before testing yourself. In German: {a:der Tisch}, the table.",
+            "es": "Los ejemplos muestran el contenido con la respuesta a la vista, para estudiar antes de ponerte a prueba. En alemán: {a:der Tisch}, la mesa."
+          }
+        },
+        {
+          "id": "structure",
+          "type": "theory",
+          "front": {
+            "en": [
+              "### Courses, chapters and sections",
+              "Every course is split into chapters. A chapter can also be split into **sections** when it grows, but only if it needs them.",
+              "",
+              "The next chapter, *Formatting cards*, has two sections: open it to see them."
+            ],
+            "es": [
+              "### Cursos, capítulos y secciones",
+              "Cada curso se divide en capítulos. Un capítulo también puede dividirse en **secciones** cuando crece, pero solo si las necesita.",
+              "",
+              "El siguiente capítulo, *Formato de las tarjetas*, tiene dos secciones: ábrelo para verlas."
+            ]
+          }
+        },
+        {
+          "id": "question-card",
+          "type": "question",
+          "front": {
+            "en": "This question has no list of accepted answers. Type anything, show the answer, then say whether you got it right.",
+            "es": "Esta pregunta no tiene lista de respuestas aceptadas. Escribe algo, muestra la respuesta y di si acertaste."
+          },
+          "back": {
+            "en": "With no list, you mark yourself with **I got it right** or **I got it wrong**. Either way, the score at the top counts it.",
+            "es": "Sin lista, te puntúas tú con **Acerté** o **Fallé**. En ambos casos, la puntuación de arriba lo cuenta."
+          }
+        },
+        {
+          "id": "checked-question",
+          "type": "question",
+          "front": {
+            "en": "How many kinds of card are there? (Type a number.)",
+            "es": "¿Cuántos tipos de tarjeta hay? (Escribe un número.)"
+          },
+          "back": {
+            "en": "Three: theory, examples and questions. This card lists its accepted answers, so the app marks yours by itself.",
+            "es": "Tres: teoría, ejemplos y preguntas. Esta tarjeta tiene sus respuestas aceptadas, así que la app corrige la tuya sola."
+          },
+          "accept": [
+            "3",
+            "three",
+            "tres"
+          ]
+        },
+        {
+          "id": "weak-and-notes",
+          "type": "theory",
+          "front": {
+            "en": [
+              "### Labels and notes",
+              "- **🧠** puts the card in the *Hard to memorize* label in one tap.",
+              "- **🏷 Labels** adds any label from your library. Labels group cards across chapters and courses; study a label from the course page or the home screen.",
+              "- **🏷 on a chapter** (course page) labels every card in it.",
+              "- **✎ Notes** opens a note for this card. It is saved on this device and shown on the card."
+            ],
+            "es": [
+              "### Etiquetas y notas",
+              "- **🧠** añade la tarjeta a la etiqueta *Difícil de memorizar* con un toque.",
+              "- **🏷 Etiquetas** añade cualquier etiqueta de tu biblioteca. Las etiquetas agrupan tarjetas de distintos capítulos y cursos; estudia una etiqueta desde la página del curso o la pantalla de inicio.",
+              "- **🏷 en un capítulo** (página del curso) etiqueta todas sus tarjetas.",
+              "- **✎ Notas** abre una nota para esta tarjeta. Se guarda en este dispositivo y se muestra en la tarjeta."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "formatting",
+      "title": {
+        "en": "Formatting cards",
+        "es": "Formato de las tarjetas"
+      },
+      "sections": [
+        {
+          "id": "colour-highlights",
+          "title": {
+            "en": "Colours",
+            "es": "Colores"
+          },
+          "cards": [
+            {
+              "id": "colours",
+              "type": "theory",
+              "front": {
+                "en": [
+                  "### Colour highlights",
+                  "Each course defines its own colours. Here: {a:blue words}, {b:red words} and {c:green words}.",
+                  "",
+                  "In the German course, colours mark the gender of each noun."
+                ],
+                "es": [
+                  "### Colores",
+                  "Cada curso define sus propios colores. Aquí: {a:palabras azules}, {b:palabras rojas} y {c:palabras verdes}.",
+                  "",
+                  "En el curso de alemán, los colores marcan el género de cada sustantivo."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "tables-and-lists",
+          "title": {
+            "en": "Tables",
+            "es": "Tablas"
+          },
+          "cards": [
+            {
+              "id": "tables",
+              "type": "theory",
+              "front": {
+                "en": [
+                  "### Tables",
+                  "| | Column 1 | Column 2 |",
+                  "|---|---|---|",
+                  "| Row A | {a:one} | {b:two} |",
+                  "| Row B | {c:three} | four |",
+                  "",
+                  "Wide tables scroll sideways."
+                ],
+                "es": [
+                  "### Tablas",
+                  "| | Columna 1 | Columna 2 |",
+                  "|---|---|---|",
+                  "| Fila A | {a:uno} | {b:dos} |",
+                  "| Fila B | {c:tres} | cuatro |",
+                  "",
+                  "Las tablas anchas se desplazan de lado."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
