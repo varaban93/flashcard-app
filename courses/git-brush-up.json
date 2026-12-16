@@ -1,0 +1,812 @@
+{
+  "schema": 1,
+  "id": "git-brush-up",
+  "title": "Git brush-up",
+  "description": "Quick reminders on Git commands.\n For quick syntax reminders on any command-line tool (not just Git), see tldr pages at https://tldr.inbrowser.app/ .",
+  "chapterLabel": "Topics",
+  "sectionLabel": "Parts",
+  "chapters": [
+    {
+      "id": "ranges",
+      "title": "Ranges: A..B and A...B",
+      "cards": [
+        {
+          "id": "ranges-two-dots",
+          "type": "theory",
+          "front": [
+            "### Two dots: `braA..braB`",
+            "",
+            "This notation is used differently by `git log` and `git diff`:",
+            "",
+            "1. `git log`: uses `braA..braB` = `braB` \\ `braA`, i.e., the set of commits that `braB` has and `braA` does not. Equivalently, the set of commits reachable along `braB` but not along `braA`.\nIf one side is left empty, Git fills it with `HEAD`, so `git log origin/main..` means `origin/main..HEAD`. The same set can also be written `git log braB --not braA`.\n**NOTE:** the same syntax applies to all references (branches, tags, commits).",
+            "",
+            "2. `git diff`: here `braA..braB` has no interpretation in terms of sets; it simply takes the repo’s snapshot at the tip of `braA` and compares it against the snapshot at the tip of `braB`.",
+            "",
+            "**TIP**: For `log`, the two dots `braA..braB` are more intuitive; for `diff`, the arguments `braA braB` are clearer.\nNote that `log braA..braB` ≠ `log braA braB` but `diff braA..braB` = `diff braA braB`"
+          ]
+        },
+        {
+          "id": "ranges-three-dots",
+          "type": "theory",
+          "front": [
+            "### Three dots: `braA...braB`",
+            "",
+            "Triple dot is used differently by `git log` and `git diff`:",
+            "",
+            "1. `git log`: uses `braA...braB` = (`braA` ∪ `braB`) \\ (`braA` ∩ `braB`), i.e., the set of commits reachable from either `braA` or `braB`, but not from both.",
+            "With `--left-right`, Git marks each commit with `<` if it is exclusive to `braA` and `>` if it is exclusive to `braB`.",
+            "",
+            "2. `git diff`: here `braA...braB` has no interpretation in terms of sets of reachable commits; it simply takes the repo’s snapshot at the merge base of `braA` and `braB` and compares it against the snapshot at the tip of `braB`.",
+            "Equivalently, `git diff braA...braB` = `git diff $(git merge-base braA braB) braB` (assuming a unique merge base).",
+            "",
+            "**TIP:** For `log`, the three dots show the commits exclusive to either branch; for `diff`, they show the net changes introduced by the second branch since the merge base.",
+            "",
+            "Note that `log braA...braB` = `log braB...braA` (same commit set), but `diff braA...braB` ≠ `diff braB...braA` in general.",
+            "",
+            "In other words, triple-dot notation is **symmetric in `git log` but asymmetric in `git diff`**."
+          ]
+        },
+        {
+          "id": "ex-ranges-log-vs-diff",
+          "type": "example",
+          "front": "### `git diff` vs. `git log` and dot notation",
+          "back": [
+            "- `git log` produces a set of **reachable commits**.",
+            "- `git diff` compares **two snapshots** of a repository.",
+            "",
+            "```",
+            "C1 -- C2 -- C3 -- C4  (braA)",
+            "             \\",
+            "              F1 -- F2  (braB)",
+            "```",
+            "",
+            "1. `git log`",
+            "",
+            "- `git log braA braB` is the union of commits reachable from either branch = C1, C2, C3, C4, F1, F2.",
+            "- `git log braA..braB` shows commits in `braB` \\ `braA` = F1, F2.",
+            "- `git log braB..braA` shows commits in `braA` \\ `braB` = C4.",
+            "- `git log braA...braB` shows commits exclusive to either branch = C4, F1, F2.",
+            "- `git log braB...braA` shows the same set = C4, F1, F2.",
+            "",
+            "2. `git diff`",
+            "",
+            "- `git diff braA braB` = `git diff braA..braB` compares the snapshot at C4 against the snapshot at F2.",
+            "- `git diff braB braA` = `git diff braB..braA` compares the snapshot at F2 against the snapshot at C4.",
+            "- `git diff braA...braB` compares the snapshot at C3 (merge base) against the snapshot at F2.",
+            "- `git diff braB...braA` compares the snapshot at C3 (merge base) against the snapshot at C4.",
+            "",
+            "**NOTE**: `log` is a symmetric operation, while `diff` is an asymmetric one. The double dot (`..`) is asymmetric, while the triple dot (`...`) is symmetric."
+          ]
+        },
+        {
+          "id": "q-ranges-log",
+          "type": "question",
+          "front": "What does `git log main..my-branch` list?",
+          "back": "The commits that `my-branch` has and `main` does not."
+        },
+        {
+          "id": "q-ranges-three-dots",
+          "type": "question",
+          "front": "What does `git log braA...braB` list?",
+          "back": "The commits that only one of the two branches has, i.e., the symmetric difference: (braA ∪ braB) \\ (braA ∩ braB)."
+        },
+        {
+          "id": "q-ranges-unpushed",
+          "type": "question",
+          "front": "List the local commits you have not pushed yet.",
+          "back": "`git log origin/main..HEAD`",
+          "accept": [
+            "git log origin/main..HEAD",
+            "git log @{u}..",
+            "git log @{u}..HEAD"
+          ]
+        },
+        {
+          "id": "q-ranges-pr-diff",
+          "type": "question",
+          "front": "Show what a pull request from `feature` into `main` changes.",
+          "back": "`git diff main...feature`.",
+          "accept": [
+            "git diff main...feature"
+          ]
+        },
+        {
+          "id": "q-ranges-diff-two-dots",
+          "type": "question",
+          "front": "What does `git diff braA..braB` compare?",
+          "back": "The two branch tips, exactly like `git diff braA braB`."
+        },
+        {
+          "id": "q-ranges-diff-three-dots",
+          "type": "question",
+          "front": "What does `git diff braA...braB` compare?",
+          "back": "`braB` with the commit where it split from `braA` (the merge base), so only the changes made on `braB` show."
+        },
+        {
+          "id": "q-ranges-diff-two-args",
+          "type": "question",
+          "front": "What does `git diff braA braB` show?",
+          "back": "Every difference between the two tips, including changes made on `braA` since the split, which appear reversed."
+        },
+        {
+          "id": "q-ranges-pr-dots",
+          "type": "question",
+          "front": "In a pull request merging `feature` into `main`, which `git diff` command matches what the PR shows?",
+          "back": "`git diff main...feature`, because it starts from the merge base.\nNOTE: with two dots, `git diff main..feature` would also show commits that landed on `main` since the split, as reversed changes.",
+          "accept": [
+            "git diff main...feature"
+          ]
+        },
+        {
+          "id": "q-ranges-merge-base",
+          "type": "question",
+          "front": "Find the merge base of `braA` and `braB` (i.e., their most recent common ancestor).",
+          "back": "`git merge-base braA braB`, which prints its SHA.",
+          "accept": [
+            "git merge-base braA braB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prune",
+      "title": "--prune",
+      "cards": [
+        {
+          "id": "prune-what",
+          "type": "theory",
+          "front": [
+            "### `--prune`",
+            "",
+            "If branch `featureA` is deleted on the remote, `git fetch --prune` deletes the corresponding local remote-tracking reference `origin/featureA`, without touching the local branch `featureA`.",
+            "",
+            "`git pull --prune` does the same, since a pull starts with a fetch."
+          ]
+        },
+        {
+          "id": "prune-extensions",
+          "type": "theory",
+          "front": [
+            "### `--prune-tags` and `push --prune`",
+            "",
+            "Tags are not pruned by default: if tag `v1.0` is deleted on the remote, only `git fetch --prune --prune-tags` deletes your local `v1.0`.",
+            "",
+            "`git push --prune <remote>` works the other way round: if your local branch `featureA` is gone, it deletes `featureA` on the remote. All such stale remote branches are deleted at once."
+          ]
+        },
+        {
+          "id": "q-prune-fix",
+          "type": "question",
+          "front": "`featureA` was deleted on the remote, but `origin/featureA` still shows up locally. Remove it.",
+          "back": "`git fetch --prune`.",
+          "accept": [
+            "git fetch --prune",
+            "git fetch -p",
+            "git remote prune origin",
+            "git pull --prune"
+          ]
+        },
+        {
+          "id": "q-prune-local",
+          "type": "question",
+          "front": "Does `git fetch --prune` delete your local branch `featureA`?",
+          "back": "No, only `origin/featureA`.",
+          "accept": [
+            "no"
+          ]
+        },
+        {
+          "id": "q-prune-tags",
+          "type": "question",
+          "front": "Tag `v1.0` was deleted on the remote. Which option deletes your local copy on fetch?",
+          "back": "`--prune-tags`.",
+          "accept": [
+            "--prune-tags",
+            "git fetch --prune --prune-tags",
+            "git fetch --prune-tags"
+          ]
+        },
+        {
+          "id": "q-prune-config",
+          "type": "question",
+          "front": "Make every fetch prune without typing `--prune`.",
+          "back": "`git config --global fetch.prune true`.",
+          "accept": [
+            "fetch.prune",
+            "fetch.prune true",
+            "git config --global fetch.prune true"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reset-restore",
+      "title": "reset vs restore",
+      "cards": [
+        {
+          "id": "reset-vs-restore",
+          "type": "theory",
+          "front": [
+            "### `git restore` vs. `git reset`",
+            "",
+            "The key difference is about moving the branch pointer (the commit checked out).",
+            "",
+            "- `git restore`: restores the contents of `file.txt` in the working directory and/or staging area, without ever moving the branch from the current HEAD. For example, `git restore --source=com123 file.txt` restores `file.txt` to its `com123` state while leaving everything else intact (working tree, index, and HEAD).",
+            "- `git reset`: can move the branch pointer to another commit and, depending on the mode (`--soft`, `--mixed`, `--hard`), also restore the index (staging area) and/or working directory."
+          ]
+        },
+        {
+          "id": "restore-forms",
+          "type": "theory",
+          "front": [
+            "### `git restore`",
+            "",
+            "By default, `git restore` (default argument) restores files in the working directory to the state of the staging area (not the state of `HEAD`).",
+            "",
+            "- `git restore file.txt`: restores the working tree to the version of the staging area.",
+            "- `git restore --staged file.txt`: restores the staging area to the state of `HEAD` (i.e., unstages changes).",
+            "- `git restore --staged --worktree file.txt`: restores both from `HEAD`.",
+            "- `git restore --source=com999 file.txt`: restores the file in the working directory from commit `com999`, without moving the branch pointer."
+          ]
+        },
+        {
+          "id": "reset-modes",
+          "type": "theory",
+          "front": [
+            "### `git reset`",
+            "",
+            "- `git reset --soft com555`: moves the branch pointer to `com555`.",
+            "- `git reset --mixed com555`: same as `--soft` + restores the staging area from `com555` (default mode).",
+            "- `git reset --hard com555`: same as `--mixed` + restores the working directory from `com555`.",
+            "",
+            "**NOTE:** `git restore --staged --worktree :/` (where `:/` is the pathspec for the repository root) is broadly equivalent to `git reset --hard HEAD`.\n**NOTE:** `git reset` can also operate on individual files without moving the branch pointer: `git reset HEAD -- file` = `git restore --staged file`.",
+            "",
+            "**TIP:** Think of `restore` as restoring file contents and `reset` as repositioning the branch pointer, with optional restoration of file contents."
+          ]
+        },
+        {
+          "id": "ex-restore-forms",
+          "type": "example",
+          "front": "### `git restore` on an edited script",
+          "back": [
+            "`git restore --staged main.py` unstages it and keeps your edits.",
+            "",
+            "`git restore analysis.py` discards your unstaged edits.",
+            "",
+            "`git restore --source=HEAD~2 main.py` brings back the version from two commits ago."
+          ]
+        },
+        {
+          "id": "ex-reset-modes",
+          "type": "example",
+          "front": "### `git reset <mode> HEAD~1`",
+          "back": [
+            "In all three modes the branch moves back one commit. The undone changes then:",
+            "",
+            "- stay staged with `--soft`,",
+            "- stay in your files, unstaged, with `--mixed` (the default),",
+            "- are discarded with `--hard`."
+          ]
+        },
+        {
+          "id": "q-restore-unstage",
+          "type": "question",
+          "front": "Unstage `main.py` but keep your edits.",
+          "back": "`git restore --staged main.py`.",
+          "accept": [
+            "git restore --staged main.py",
+            "git reset main.py",
+            "git reset head main.py",
+            "git reset -- main.py"
+          ]
+        },
+        {
+          "id": "q-reset-soft",
+          "type": "question",
+          "front": "Undo the last commit, keeping its changes staged.",
+          "back": "`git reset --soft HEAD~1`.",
+          "accept": [
+            "git reset --soft head~1",
+            "git reset --soft head~",
+            "git reset --soft head^"
+          ]
+        },
+        {
+          "id": "q-restore-source",
+          "type": "question",
+          "front": "Bring `config.yml` back to how it was two commits ago, without moving the branch.",
+          "back": "`git restore --source=HEAD~2 config.yml`.",
+          "accept": [
+            "git restore --source=head~2 config.yml",
+            "git restore -s head~2 config.yml",
+            "git checkout head~2 -- config.yml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebase-risks",
+      "title": "Rebase: pitfalls",
+      "cards": [
+        {
+          "id": "rebase-dangers",
+          "type": "theory",
+          "front": [
+            "### The risks of rebasing",
+            "",
+            "A rebase rewrites commits: it keeps the same changes but gives them new SHAs. If a colleague already pulled `featureA` and you rebase it, their copy still has the old commits, so their next pull brings duplicates and conflicts.",
+            "",
+            "Pushing the rebased branch needs a force push, which can erase their work; `--force-with-lease` refuses if the remote changed since your last fetch. Hence the rule: only rebase commits nobody else has.",
+            "",
+            "**Smaller rebase risks**",
+            "",
+            "Each replayed commit was never tested on its new base, conflicts come one commit at a time, and the history no longer shows work done in parallel. A merge avoids all three, since it only adds one commit."
+          ]
+        },
+        {
+          "id": "rebase-undo",
+          "type": "theory",
+          "front": [
+            "### Undoing a rebase",
+            "",
+            "Right after it, `git reset --hard ORIG_HEAD` puts the branch back. Later, find the old position in `git reflog` and run `git reset --hard HEAD@{n}`. During a rebase, `git rebase --abort` cancels it."
+          ]
+        },
+        {
+          "id": "q-rebase-push",
+          "type": "question",
+          "front": "Push a rebased branch safely.",
+          "back": "`git push --force-with-lease`.",
+          "accept": [
+            "git push --force-with-lease",
+            "git push --force-with-lease origin"
+          ]
+        },
+        {
+          "id": "q-rebase-undo",
+          "type": "question",
+          "front": "Undo a rebase you have just finished.",
+          "back": "`git reset --hard ORIG_HEAD`.",
+          "accept": [
+            "git reset --hard orig_head"
+          ]
+        },
+        {
+          "id": "q-rebase-why",
+          "type": "question",
+          "front": "Why not rebase a branch others have pulled?",
+          "back": "It rewrites commits they already have: they get duplicates and conflicts, and your force push can erase their work."
+        }
+      ]
+    },
+    {
+      "id": "tags",
+      "title": "Tags",
+      "cards": [
+        {
+          "id": "tags-what",
+          "type": "theory",
+          "front": [
+            "### Tags",
+            "",
+            "A tag is a fixed name for one commit, such as `v1.0`; unlike a branch, it never moves.",
+            "",
+            "A lightweight tag is only a name (`git tag v1.0`). An annotated tag also stores the author, date and a message (`git tag -a v1.0 -m \"Release 1.0\"`), and is the one to use for releases."
+          ]
+        },
+        {
+          "id": "ex-tags-commands",
+          "type": "example",
+          "front": "### Tagging commit `3f2c1ab` as `v1.0`",
+          "back": [
+            "- Create: `git tag -a v1.0 <commit> -m \"Release 1.0\"`. `-a` means “annotate”. Omitting `<commit>` tags `HEAD`.",
+            "- Publish (tags are not pushed by default): `git push origin v1.0`",
+            "- Move it to another commit: `git tag -f -a v1.0 <commit> -m \"Release 1.0\"`, then `git push --force origin v1.0`",
+            "- Delete: `git tag -d v1.0`, then `git push origin --delete v1.0`"
+          ]
+        },
+        {
+          "id": "q-tag-commit",
+          "type": "question",
+          "front": "Create an annotated tag `v2.1` on commit `9e4d7aa`.",
+          "back": "`git tag -a v2.1 9e4d7aa -m \"Das ist mein Tag!\"`."
+        },
+        {
+          "id": "q-tag-push",
+          "type": "question",
+          "front": "Publish your local tag `v2.1`.",
+          "back": "`git push origin v2.1`.",
+          "accept": [
+            "git push origin v2.1",
+            "git push --follow-tags",
+            "git push origin --tags",
+            "git push --tags"
+          ]
+        },
+        {
+          "id": "q-tag-delete-remote",
+          "type": "question",
+          "front": "Delete tag `v2.1` from the remote.",
+          "back": "`git push origin --delete v2.1`.",
+          "accept": [
+            "git push origin --delete v2.1",
+            "git push --delete origin v2.1",
+            "git push origin :refs/tags/v2.1"
+          ]
+        },
+        {
+          "id": "q-tag-kinds",
+          "type": "question",
+          "front": "Which kind of tag stores a message: lightweight or annotated?",
+          "back": "Annotated.",
+          "accept": [
+            "annotated",
+            "annotated tag",
+            "git tag -a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cherry-pick-list",
+      "title": "Cherry-pick from a list",
+      "cards": [
+        {
+          "id": "ex-cherry-pick-file",
+          "type": "example",
+          "front": "### Cherry-picking the commits listed in `commits.txt`",
+          "back": [
+            "```bash",
+            "git switch my-branch",
+            "git cherry-pick -x --stdin < commits.txt",
+            "```",
+            "",
+            "Commits are applied in the order listed, where the oldest comes first (to maintain commit dependency); a list from `git log` is newest first and needs reversing with `tac`.",
+            "",
+            "- The `-x` argument appends a line to the new commit message indicating which original commit was cherry-picked.",
+            "- `< commits.txt` is a shell instruction redirecting the contents of `commits.txt` into standard input.",
+            "- `--stdin` is a `cherry-pick` argument that reads commit hashes from standard input instead of from the command line.",
+            "",
+            "**Conflict in the process**",
+            "",
+            "On a conflict, fix the files, `git add` them and run `git cherry-pick --continue`. Options: `--skip` drops the current commit and `--abort` goes back to the start."
+          ]
+        },
+        {
+          "id": "q-cherry-pick-no-commit",
+          "type": "question",
+          "front": "You want to cherry-pick a commit but inspect or modify its changes before committing.",
+          "back": "`git cherry-pick --no-commit com123` (or `-n`). This applies the changes to the working tree and staging area without creating a commit.",
+          "accept": [
+            "git cherry-pick --no-commit com123",
+            "git cherry-pick -n com123"
+          ]
+        },
+        {
+          "id": "q-cherry-pick-range",
+          "type": "question",
+          "front": "Cherry-pick all commits between `com123` (excluded) and `com456` (included).",
+          "back": "`git cherry-pick com123..com456`. To include `com123` itself, use `git cherry-pick com123^..com456` (assuming a linear commit history).",
+          "accept": [
+            "git cherry-pick com123..com456"
+          ]
+        },
+        {
+          "id": "q-cherry-pick-file",
+          "type": "question",
+          "front": "Apply every commit in `commits.txt` to the current branch, recording where each came from.",
+          "back": "`git cherry-pick -x --stdin < commits.txt`.",
+          "accept": [
+            "git cherry-pick -x --stdin < commits.txt",
+            "git cherry-pick --stdin -x < commits.txt",
+            "git cherry-pick -x $(cat commits.txt)",
+            "xargs git cherry-pick -x < commits.txt"
+          ]
+        },
+        {
+          "id": "q-cherry-pick-order",
+          "type": "question",
+          "front": "Your `commits.txt` came from `git log`. What must you do first?",
+          "back": "Reverse it (`tac`): `git log` is newest first, and cherry-pick applies in the given order."
+        }
+      ]
+    },
+    {
+      "id": "naming-commits",
+      "title": "Naming older commits",
+      "cards": [
+        {
+          "id": "refs-tilde-caret",
+          "type": "theory",
+          "front": [
+            "### `~` and `^`",
+            "",
+            "`HEAD~3` walks three commits back, following the first parent. `HEAD^2` is the second parent of a merge commit, i.e., the tip of the branch that was merged in.",
+            "",
+            "For one step they agree: `HEAD~` = `HEAD^` = `HEAD~1` = `HEAD^1`.\n\nTIP: The tilde is about depth; the caret (hat) is parent selection (remember that a merge commit has multiple parents).",
+            "",
+            "Examples:",
+            "",
+            "```",
+            "C1 -- C2 -- C3 -- C5 -- C6  (main, HEAD)",
+            "       \\         /",
+            "        ---C4 ---          (feature)",
+            "```",
+            "",
+            "Here `C5` is a merge commit with two parents: `C3` (first parent) and `C4` (second parent).",
+            "",
+            "| Expression | Result | Explanation |",
+            "|---|---|---|",
+            "| `HEAD~1` | C5 | One generation back |",
+            "| `HEAD~2` | C3 | Two generations back |",
+            "| `HEAD~3` | C2 | Three generations back |",
+            "| `HEAD~4` | C1 | Four generations back |",
+            "| `C5^1` | C3 | First parent of C5 |",
+            "| `C5^2` | C4 | Second parent of C5 |",
+            "| `C5~2` | C2 | First parent (twice) |",
+            "| `HEAD~1^2` | C4 | Go back once, then select the second parent |",
+            "| `HEAD^2` | Error | C6 has only one parent |"
+          ]
+        },
+        {
+          "id": "refs-reflog-and-more",
+          "type": "theory",
+          "front": [
+            "### `HEAD@{n}`, `@{-1}`, and `@{u}`",
+            "",
+            "`HEAD@{2}` is where `HEAD` was two moves ago (read from the reflog), not two commits back.",
+            "",
+            "`@{-1}` is the previous branch, `@{u}` the upstream branch, and `:/fix login` the newest commit whose message contains “fix login”."
+          ]
+        },
+        {
+          "id": "q-refs-three-back",
+          "type": "question",
+          "front": "Name the commit three steps back from `HEAD`.",
+          "back": "`HEAD~3`.",
+          "accept": [
+            "head~3",
+            "head^^^",
+            "head~~~",
+            "@~3"
+          ]
+        },
+        {
+          "id": "q-refs-merged-in",
+          "type": "question",
+          "front": "`HEAD` is a merge. Name the tip of the branch that was merged in.",
+          "back": "`HEAD^2`.",
+          "accept": [
+            "head^2",
+            "@^2"
+          ]
+        },
+        {
+          "id": "q-refs-tilde-vs-caret",
+          "type": "question",
+          "front": "What is the difference between `HEAD~2` and `HEAD^2`?",
+          "back": "`HEAD~2` is the grandparent; `HEAD^2` is the second parent of a merge."
+        },
+        {
+          "id": "q-refs-before-reset",
+          "type": "question",
+          "front": "You ran `git reset --hard HEAD~1` by mistake. Name the commit you were on before.",
+          "back": "`HEAD@{1}`.",
+          "accept": [
+            "head@{1}",
+            "git reset --hard head@{1}",
+            "orig_head",
+            "git reset --hard orig_head"
+          ]
+        },
+        {
+          "id": "q-refs-previous-branch",
+          "type": "question",
+          "front": "You were on `featureA`, switched to `main`, and want to go back. Which name points to `featureA`?",
+          "back": "`@{-1}`, the previous branch, so `git switch @{-1}` (or `git switch -`).\n**NOTE:** Using `HEAD@{1}` instead is not reliable. `HEAD@{1}` refers to the previous entry in the HEAD reflog, which may no longer correspond to the desired branch (e.g., if you made a commit after switching to `main`).",
+          "accept": [
+            "@{-1}",
+            "git switch @{-1}",
+            "git switch -"
+          ]
+        },
+        {
+          "id": "q-refs-upstream",
+          "type": "question",
+          "front": "You are on `featureA`, which tracks `origin/featureA`. Which name points to `origin/featureA`?",
+          "back": "`@{u}`, the upstream branch, so `git log @{u}..` (shorthand for `git log @{u}..HEAD`) lists your unpushed commits.",
+          "accept": [
+            "@{u}",
+            "@{upstream}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checkout-switch",
+      "title": "checkout vs switch",
+      "cards": [
+        {
+          "id": "checkout-split",
+          "type": "theory",
+          "front": [
+            "### `checkout` vs `switch`",
+            "",
+            "`git checkout` does two jobs: switching branches and restoring files.\nSince Git 2.23, `git switch` does only the first and `git restore` only the second.",
+            "",
+            "So `git checkout foo` must guess whether `foo` is a branch or a file; `switch` never guesses.",
+            "",
+            "Example",
+            "",
+            "| Task | `checkout` | `switch` / `restore` |",
+            "|---|---|---|",
+            "| Go to a branch | `checkout dev` | `switch dev` |",
+            "| Create and go | `checkout -b x` | `switch -c x` |",
+            "| Previous branch | `checkout -` | `switch -` |",
+            "| Bare commit | `checkout abc` | `switch -d abc` |",
+            "| Discard file edits | `checkout -- f` | `restore f` |",
+            "| File from a commit | `checkout abc -- f` | `restore -s abc f` |"
+          ]
+        },
+        {
+          "id": "checkout-switch-differences",
+          "type": "theory",
+          "front": [
+            "### Where `switch` behaves differently",
+            "",
+            "`git switch abc123` refuses to leave you on a bare commit (detached HEAD) unless you add `--detach`; `checkout` does it silently.",
+            "",
+            "`git checkout abc -- f` also stages `f`; `git restore -s abc f` does not."
+          ]
+        },
+        {
+          "id": "q-switch-create",
+          "type": "question",
+          "front": "Create branch `hotfix` and move to it, with `switch`.",
+          "back": "`git switch -c hotfix`.",
+          "accept": [
+            "git switch -c hotfix",
+            "git switch --create hotfix"
+          ]
+        },
+        {
+          "id": "q-switch-detach",
+          "type": "question",
+          "front": "Inspect commit `abc123` in detached HEAD, with `switch`.",
+          "back": "`git switch --detach abc123`.",
+          "accept": [
+            "git switch --detach abc123",
+            "git switch -d abc123"
+          ]
+        },
+        {
+          "id": "q-switch-previous",
+          "type": "question",
+          "front": "Go back to the previous branch.",
+          "back": "`git switch -`.",
+          "accept": [
+            "git switch -",
+            "git checkout -",
+            "git switch @{-1}"
+          ]
+        },
+        {
+          "id": "q-checkout-stages",
+          "type": "question",
+          "front": "What does `git checkout abc -- f` do that `git restore -s abc f` does not?",
+          "back": "It also stages `f`."
+        }
+      ]
+    },
+    {
+      "id": "hidden-gems",
+      "title": "Five options worth knowing",
+      "cards": [
+        {
+          "id": "ex-gem-dash-c",
+          "type": "example",
+          "front": "### `git -C <dir>`",
+          "back": [
+            "Runs Git as if you were in `<dir>`: `git -C <dir> pull` updates that repository without `cd`."
+          ]
+        },
+        {
+          "id": "ex-gem-dirty",
+          "type": "example",
+          "front": "### `git diff --quiet`",
+          "back": [
+            "Prints nothing and exits with 1 if there are unstaged changes, so a script can stop with `git diff --quiet || exit 1`.",
+            "",
+            "Useful for scripts that should only run on a clean working tree.",
+            "",
+            "For a parseable list of changes, use `git status --porcelain`."
+          ]
+        },
+        {
+          "id": "ex-gem-describe",
+          "type": "example",
+          "front": "### `git describe --tags --always --dirty`",
+          "back": [
+            "`git describe` prints a human-readable identifier for the state of the repo with three options:",
+            "",
+            "- `--tags`: includes tags in the message.",
+            "- `--always`: falls back to an abbreviated commit hash if no tag is found.",
+            "- `--dirty`: appends `-dirty` if there are uncommitted changes to tracked files.",
+            "",
+            "Output looks like `v1.4.0-3-g21a6aea-dirty`: last tag, 3 commits since, short SHA, uncommitted changes."
+          ]
+        },
+        {
+          "id": "ex-gem-is-ancestor",
+          "type": "example",
+          "front": "### `git merge-base --is-ancestor braA braB`",
+          "back": [
+            "Exits with 0 if `braA` is already contained in `braB`, otherwise 1: `git merge-base --is-ancestor $FIX origin/main && echo shipped`.",
+            "",
+            "This is a targeted alternative to naïvely running `git branch --merged braB`, which lists all branches contained in `braB`, and then checking manually that `braA` is among them."
+          ]
+        },
+        {
+          "id": "ex-gem-shallow",
+          "type": "example",
+          "front": "### `git clone --depth 1`",
+          "back": [
+            "Downloads only the latest commit, enough for a CI build.",
+            "",
+            "`git clone --filter=blob:none` instead keeps the full history but downloads file contents only when needed."
+          ]
+        },
+        {
+          "id": "q-gem-dash-c",
+          "type": "question",
+          "front": "Run `git pull` in `~/repos/api` without `cd`.",
+          "back": "`git -C ~/repos/api pull`.",
+          "accept": [
+            "git -c ~/repos/api pull"
+          ]
+        },
+        {
+          "id": "q-gem-dirty",
+          "type": "question",
+          "front": "Check for unstaged changes by exit code only.",
+          "back": "`git diff --quiet`.",
+          "accept": [
+            "git diff --quiet",
+            "git diff --exit-code"
+          ]
+        },
+        {
+          "id": "q-gem-describe",
+          "type": "question",
+          "front": "Produce a version string like `v1.4.0-3-g21a6aea-dirty`.",
+          "back": "`git describe --tags --always --dirty`.",
+          "accept": [
+            "git describe --tags --always --dirty",
+            "git describe --always --tags --dirty",
+            "git describe --dirty --tags --always"
+          ]
+        },
+        {
+          "id": "q-gem-is-ancestor",
+          "type": "question",
+          "front": "Test whether commit `abc123` is already on `origin/main`.",
+          "back": "`git merge-base --is-ancestor abc123 origin/main`.",
+          "accept": [
+            "git merge-base --is-ancestor abc123 origin/main"
+          ]
+        },
+        {
+          "id": "q-gem-shallow",
+          "type": "question",
+          "front": "Clone only the latest commit.",
+          "back": "`git clone --depth 1 <url>`.",
+          "accept": [
+            "git clone --depth 1",
+            "git clone --depth=1",
+            "--depth 1"
+          ]
+        }
+      ]
+    }
+  ]
+}

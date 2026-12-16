@@ -87,6 +87,9 @@ export function validateCourse(course) {
       if (card.translation !== undefined && !hasText(card.translation)) {
         problems.push(`${at}: "translation" is empty`);
       }
+      if (card.match !== undefined && !MATCH_MODES.includes(card.match)) {
+        problems.push(`${at}: "match" must be normal or exact`);
+      }
       if (card.accept !== undefined && !(Array.isArray(card.accept) && card.accept.every((a) => typeof a === 'string'))) {
         problems.push(`${at}: "accept" must be a list of texts`);
       }
@@ -158,15 +161,19 @@ export function allCards(course) {
   return course.chapters.flatMap(chapterEntries);
 }
 
-// Answer checking: case, accents on capitals, punctuation and extra spaces are ignored.
-export function normalizeAnswer(text) {
+// Answer checking. Normally case, punctuation and extra spaces are ignored. With
+// "match": "exact" on the card (for code), only extra spaces are ignored.
+export const MATCH_MODES = ['normal', 'exact'];
+
+export function normalizeAnswer(text, match = 'normal') {
+  if (match === 'exact') return String(text).normalize('NFC').replace(/\s+/g, ' ').trim();
   return String(text).normalize('NFC').toLowerCase()
     .replace(/[.,;:!?¡¿"'«»()[\]…]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-export function isAccepted(typed, accept = []) {
-  const answer = normalizeAnswer(typed);
-  return answer !== '' && accept.some((option) => normalizeAnswer(option) === answer);
+export function isAccepted(typed, accept = [], match = 'normal') {
+  const answer = normalizeAnswer(typed, match);
+  return answer !== '' && accept.some((option) => normalizeAnswer(option, match) === answer);
 }

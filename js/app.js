@@ -19,7 +19,7 @@ import {
 import { renderMarkup, escapeHtml } from './markup.js';
 import { attachSwipe } from './swipe.js';
 
-export const APP_VERSION = '0.8.0';
+export const APP_VERSION = '0.9.0';
 
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 
@@ -492,12 +492,12 @@ function renderStudy(direction = 0) {
   if (!isQuestion) body += translationBlock;
   if (isQuestion && !session.revealed) {
     body += `
-      <input class="answer-input" id="typed" type="text" autocomplete="off" autocapitalize="off"
+      <input class="answer-input ${card.match === 'exact' ? 'mono' : ''}" id="typed" type="text" autocomplete="off" autocapitalize="off"
              spellcheck="false" placeholder="${t('yourAnswerPlaceholder')}" value="${escapeHtml(session.typed)}">
       <button class="btn primary wide" id="reveal">${t('showAnswer')}</button>`;
   } else if (isQuestion) {
     const typed = session.typed.trim()
-      ? `<div class="typed"><span class="label">${t('yourAnswer')}</span><p>${escapeHtml(session.typed)}</p></div>` : '';
+      ? `<div class="typed"><span class="label">${t('yourAnswer')}</span><p${card.match === 'exact' ? ' class="mono"' : ''}>${escapeHtml(session.typed)}</p></div>` : '';
     const result = session.results.get(key);
     const verdict = result === undefined
       ? `<div class="grade"><button class="btn right" id="grade-right">${t('gotRight')}</button>
@@ -603,7 +603,7 @@ function reveal() {
   session.revealed = true;
   const { accept } = entry.card;
   if (session.typed.trim() && Array.isArray(accept) && accept.length) {
-    session.results.set(entryKey(entry), isAccepted(session.typed, accept));
+    session.results.set(entryKey(entry), isAccepted(session.typed, accept, entry.card.match));
   }
   renderStudy();
 }

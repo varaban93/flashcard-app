@@ -10,7 +10,7 @@ export function attachSwipe(element, onSwipe) {
   let dx = 0;
   let tracking = false;
 
-  const ignored = (target) => target.closest('button, input, textarea, select, a, .table-wrap');
+  const ignored = (target) => target.closest('button, input, textarea, select, a, .table-wrap, .code-block');
 
   element.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;

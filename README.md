@@ -133,6 +133,9 @@ name to `courses/index.json`.
 - **Accepted answers:** a question may list `accept`, the answers counted as right. The
   check ignores capitals, punctuation and extra spaces, so `"den n"` also accepts "den, -n".
   Without `accept`, the person marks the answer right or wrong themselves.
+- **Exact answers for code:** with `"match": "exact"`, only extra spaces are ignored:
+  capitals, brackets and punctuation must match (`s[::-1]` is right, `s(::-1)` is not). The
+  answer box then uses a monospace font.
 - **Long text:** `front` and `back` may be a list of lines instead of one string.
 - **Several languages:** any `title`, `description`, `chapterLabel`, `sectionLabel`, `front`
   or `back` may be an object with one value per language, such as
@@ -144,11 +147,26 @@ Card text supports a light markup:
 |:------------------|:--------------------------------------------------------|
 | `**bold**`        | bold                                                    |
 | `*italic*`        | italic                                                  |
+| `` `git log` ``   | monospace; bold and italic do not apply inside, colours do |
 | `{m:der Tisch}`   | "der Tisch" in the colour defined for `m` in highlights |
+| `\{`, `\}`, `` \` ``, `\*` | a literal brace, backtick or asterisk (`"\\{"` in JSON) |
 | `- item`          | bullet list                                             |
 | `### Title`       | small heading                                           |
 | `\| a \| b \|`    | table; a `\|---\|---\|` row after the first makes a header |
 | blank line        | new paragraph                                           |
+
+A **code block** starts with a line of three backticks, optionally followed by a language
+name shown as a label, and ends with another line of three backticks. Inside it, spaces are
+kept exactly, long lines scroll sideways, and colour highlights still work:
+
+```json
+"front": [
+  "```python",
+  "def {fn:greet}(name):",
+  "    return \"Hello, \" + {arg:name}",
+  "```"
+]
+```
 
 The bundled `courses/app-guide.json` shows every feature, in English and Spanish.
 

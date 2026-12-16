@@ -20,6 +20,8 @@ permanent number; a deleted rule leaves a gap.
   Spanish (`{ "en": ..., "es": ... }`): the whole sentence, or the meaning of each German
   word in the card.
 
+- **[CO #8]:** Commands, paths and code in card text go in backticks or a code block.
+
 ## CD: Code
 
 - **[CD #1]:** Plain HTML, CSS and JavaScript modules. No framework, no build step and no

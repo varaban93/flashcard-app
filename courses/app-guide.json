@@ -219,6 +219,79 @@
               }
             }
           ]
+        },
+        {
+          "id": "code",
+          "title": {
+            "en": "Code",
+            "es": "Código"
+          },
+          "cards": [
+            {
+              "id": "code-formatting",
+              "type": "theory",
+              "front": {
+                "en": [
+                  "### Code",
+                  "Backticks make `monospace`, for commands such as `git log` or names such as `len()`. Bold and italic never apply inside them, so `a * b * c` stays as written; colours do: `{a:x} = {b:y}`.",
+                  "",
+                  "Three backticks on their own line start a **code block**, with an optional language name, and three more end it:",
+                  "",
+                  "```python",
+                  "def {a:greet}(name):",
+                  "    message = \"Hello, \" + {b:name}",
+                  "    return {c:message}",
+                  "```"
+                ],
+                "es": [
+                  "### Código",
+                  "Las comillas invertidas dan `monoespaciado`, para órdenes como `git log` o nombres como `len()`. Dentro no se aplican negrita ni cursiva, así que `a * b * c` queda tal cual; los colores sí: `{a:x} = {b:y}`.",
+                  "",
+                  "Tres comillas invertidas en su propia línea abren un **bloque de código**, con un nombre de lenguaje opcional, y otras tres lo cierran:",
+                  "",
+                  "```python",
+                  "def {a:saludar}(nombre):",
+                  "    mensaje = \"Hola, \" + {b:nombre}",
+                  "    return {c:mensaje}",
+                  "```"
+                ]
+              }
+            },
+            {
+              "id": "code-exact-answer",
+              "type": "question",
+              "front": {
+                "en": [
+                  "In Python, which expression reverses the string `s`?",
+                  "",
+                  "This card checks your answer **exactly**: brackets and colons count, extra spaces do not."
+                ],
+                "es": [
+                  "En Python, ¿qué expresión invierte la cadena `s`?",
+                  "",
+                  "Esta tarjeta comprueba tu respuesta **exactamente**: los corchetes y los dos puntos cuentan, los espacios de más no."
+                ]
+              },
+              "back": {
+                "en": [
+                  "```python",
+                  "s[::-1]",
+                  "```",
+                  "A slice with step `-1` walks the string from the end."
+                ],
+                "es": [
+                  "```python",
+                  "s[::-1]",
+                  "```",
+                  "Un corte con paso `-1` recorre la cadena desde el final."
+                ]
+              },
+              "accept": [
+                "s[::-1]"
+              ],
+              "match": "exact"
+            }
+          ]
         }
       ]
     }

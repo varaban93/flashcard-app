@@ -1,6 +1,6 @@
 # Design: Flashcards
 
-Version: v0.8.0 (2026-12-15).
+Version: v0.9.0 (2026-12-16).
 
 How the app works, and why it is built this way. Changes to a decision are explained in
 [VERSION_LOG.md](VERSION_LOG.md).
@@ -94,6 +94,26 @@ question round is kept per place studied and shown on the menu.
   full stop), while listing the few right forms per card is cheap; self-marking covers
   answers too long to match.
 - **Cost:** a right answer phrased in an unlisted way is marked wrong until reversed.
+
+### Code
+
+**Adopted (since v0.9.0).** Card text supports code, for programming courses such as the Git
+brush-up: `` `inline code` `` in monospace, and code blocks between lines of three
+backticks, with an optional language label. Inside code, bold and italic never apply (so
+`a * b * c` and `refs/heads/*` stay as written), spaces are kept, and colour highlights
+still work, with a light tint so a marked part stands out. A backslash makes a brace,
+backtick or asterisk literal.
+
+There is no automatic syntax colouring: colours inside code are the author's, used to point
+at the part a card is about.
+
+- **Why:** programming cards need code shown exactly, and the useful colour is the one that
+  marks what the card teaches, not keyword colouring.
+- **Cost:** a block with many colours is written by hand; automatic colouring would need a
+  library, against [CD #1](CONVENTIONS.md#cd-code).
+
+Questions whose answer is code can set `"match": "exact"`: only extra spaces are then
+ignored, so a wrong bracket or capital counts as wrong.
 
 ### Colour highlights
 

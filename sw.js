@@ -4,7 +4,7 @@
 // hidden behind an old copy, and old and new files are never mixed.
 // Change CACHE with every version.
 
-const CACHE = 'flashcards-v0.8.0';
+const CACHE = 'flashcards-v0.9.0';
 
 const APP_FILES = [
   './',

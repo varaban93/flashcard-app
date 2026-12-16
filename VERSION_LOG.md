@@ -3,6 +3,25 @@
 What changed in each version, and why, newest first. The rules are in
 [CONVENTIONS.md](CONVENTIONS.md) (section NV).
 
+## v0.9.0
+
+Code in cards, 2026-12-16. No tag yet.
+
+- **App.** Inline code in backticks is monospace and is no longer touched by bold or italic
+  (the Git deck's `'refs/heads/*:refs/heads/*'` showed a stray italic). Code blocks between
+  lines of three backticks, with an optional language label, keep spaces and scroll
+  sideways. Colour highlights work inside both, with a light tint. A backslash makes a
+  brace, backtick or asterisk literal. Questions can set `"match": "exact"` so that code
+  answers are compared exactly (only extra spaces ignored); their answer box is monospace.
+- **Why.** Programming flashcards, starting with the Git brush-up deck.
+- **Checked.** All cards of the German, Git and app guide courses rendered with v0.8.0 and
+  v0.9.0: identical except the Git card above.
+- **Content.** The app guide's *Formatting cards* chapter has a new *Code* section: a theory
+  card and an exact-match question.
+- **New course.** *Git brush-up* (`courses/git-brush-up.json`, 9 chapters, 66 cards) moves
+  from the staging folder into the app after Ivan's review, and is listed in
+  `courses/index.json`.
+
 ## v0.8.0
 
 Theme setting, 2026-12-15. No tag yet.

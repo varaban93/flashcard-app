@@ -210,7 +210,36 @@ h1, h2, h3 { line-height: 1.25; }
 .card-back h3 { font-size: 1.1rem; margin: 4px 0 8px; }
 .card p { margin: 0 0 10px; }
 .card ul { margin: 0 0 10px; padding-left: 22px; }
-.card code { font-size: 0.95em; background: var(--bg); padding: 1px 5px; border-radius: 6px; }
+:root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.card code { font-family: var(--mono); font-size: 0.9em; background: var(--bg); padding: 1px 5px; border-radius: 6px; }
+.code-block { position: relative; margin: 4px 0 12px; }
+.code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  touch-action: pan-x pan-y;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.code-block pre code { padding: 0; background: none; font-size: inherit; border-radius: 0; }
+.code-block:has(.code-lang) pre { padding-top: 22px; }
+.code-lang {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+/* A colour inside code also gets a light tint behind it, so a highlighted part stands out. */
+.card code .hl { background: color-mix(in srgb, var(--hl) 14%, transparent); border-radius: 3px; padding: 0 1px; }
+.mono, .answer-input.mono { font-family: var(--mono); }
 
 .label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
 .typed { margin-bottom: 14px; }
